@@ -1,0 +1,1304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vishal - Full Stack Developer Portfolio. MCA student passionate about backend development and scalable projects.">
+    <title>Vishal | Full Stack Developer</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    
+/* ===== GLOBAL ===== */
+:root {
+    --bg: #080d0b;
+    --bg-light: #101a15;
+    --card: #111c16;
+    --green: #00ff88;
+    --green-dark: #00c96b;
+    --white: #f4fff8;
+    --gray: #a0ada5;
+    --border: rgba(0, 255, 136, 0.16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+.section {
+    padding: 100px 9%;
+    scroll-margin-top: 75px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading p,
+.intro {
+    color: var(--green);
+    font-family: 'Fira Code', monospace;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin-top: 12px;
+}
+
+.section-heading h2 span,
+.hero h1 span {
+    color: var(--green);
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+    height: 75px;
+    padding: 0 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8, 13, 11, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar nav a {
+    color: var(--gray);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--green);
+}
+
+.navbar nav .nav-btn {
+    border: 1px solid var(--green);
+    padding: 10px 18px;
+    color: var(--green);
+    border-radius: 5px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--green);
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background:
+        radial-gradient(ellipse at 80% 40%,
+        rgba(0, 255, 136, 0.09), transparent 40%);
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    line-height: 1.3;
+    margin: 12px 0;
+}
+
+.hero h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.hero h2 span {
+    color: var(--green);
+    font-family: 'Fira Code', monospace;
+}
+
+.hero-description {
+    color: var(--gray);
+    max-width: 550px;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    border-radius: 5px;
+    padding: 13px 23px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid var(--green);
+}
+
+.primary-btn {
+    background: var(--green);
+    color: #06120b;
+}
+
+.primary-btn:hover {
+    background: var(--green-dark);
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    color: var(--green);
+    background: transparent;
+}
+
+.secondary-btn:hover {
+    background: rgba(0, 255, 136, 0.1);
+}
+
+.social-links {
+    display: flex;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.social-links a {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.social-links a:hover {
+    color: var(--green);
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 490px;
+}
+
+.code-card {
+    background: #101a14;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 60px rgba(0, 255, 136, 0.07);
+    animation: float 4s ease-in-out infinite;
+}
+
+.code-header {
+    background: #19251e;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.code-header span,
+.terminal-heading span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff5e57;
+}
+
+.code-header span:nth-child(2),
+.terminal-heading span:nth-child(2) {
+    background: #ffbd2e;
+}
+
+.code-header span:nth-child(3),
+.terminal-heading span:nth-child(3) {
+    background: #28c840;
+}
+
+.code-header small {
+    margin-left: auto;
+    color: var(--gray);
+    font-family: 'Fira Code', monospace;
+}
+
+.code-content {
+    padding: 30px 20px;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 2.2;
+    color: #e1e9e3;
+    overflow-x: auto;
+}
+
+.purple {
+    color: #d28aff;
+}
+
+.green {
+    color: var(--green);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* ===== ABOUT ===== */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 35px;
+}
+
+.about-card,
+.info-box,
+.timeline-card,
+.skill-card,
+.project-card,
+.contact-form,
+.contact-info {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.about-card {
+    padding: 28px;
+}
+
+.terminal-heading {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 30px;
+}
+
+.terminal-heading p {
+    margin-left: 10px;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.about-card h3 {
+    font-size: 23px;
+    color: var(--green);
+    margin-bottom: 18px;
+}
+
+.about-card > p {
+    color: var(--gray);
+    line-height: 1.9;
+    margin-bottom: 17px;
+    font-size: 14px;
+}
+
+.about-card .btn {
+    margin-top: 10px;
+}
+
+.about-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-box {
+    padding: 22px 16px;
+    transition: 0.3s;
+}
+
+.info-box:hover,
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--green);
+}
+
+.info-box span {
+    color: var(--green);
+    font-family: 'Fira Code', monospace;
+}
+
+.info-box h3 {
+    font-size: 15px;
+    margin: 18px 0 7px;
+}
+
+.info-box p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* ===== EDUCATION ===== */
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--green);
+    opacity: 0.4;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 45px;
+    margin-bottom: 30px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 2px;
+    top: 22px;
+    width: 16px;
+    height: 16px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--green);
+}
+
+.timeline-card {
+    padding: 25px;
+}
+
+.timeline-card .year {
+    color: var(--green);
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+}
+
+.timeline-card h3 {
+    margin: 12px 0 5px;
+    font-size: 19px;
+}
+
+.timeline-card h4 {
+    color: var(--gray);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.timeline-card p {
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.timeline-card .status {
+    color: var(--green);
+}
+
+/* ===== SKILLS ===== */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 28px 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.skill-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.skill-card p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* ===== PROJECTS ===== */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.project-number {
+    color: var(--green);
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+}
+
+.project-icon {
+    font-size: 40px;
+    margin: 25px 0 15px;
+}
+
+.project-card h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.project-card > p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.project-tags span {
+    color: var(--green);
+    background: rgba(0, 255, 136, 0.08);
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.project-card .project-note {
+    font-size: 11px;
+    color: #718078;
+}
+
+/* ===== CONTACT ===== */
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.contact-info,
+.contact-form {
+    padding: 30px;
+}
+
+.contact-info h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.contact-detail > span {
+    font-size: 23px;
+}
+
+.contact-detail small {
+    display: block;
+    color: var(--gray);
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.contact-detail a,
+.contact-detail p {
+    font-size: 13px;
+}
+
+.contact-detail a:hover {
+    color: var(--green);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    color: var(--white);
+    background: #0a120d;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    outline: none;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--green);
+}
+
+.contact-form button {
+    align-self: flex-start;
+}
+
+.form-note {
+    color: var(--green);
+    font-size: 12px;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    padding: 30px 9%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer p,
+.back-top {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.back-top:hover {
+    color: var(--green);
+}
+
+/* ===== REVEAL ANIMATION ===== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1000px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .section {
+        padding: 85px 5%;
+    }
+
+    .navbar nav {
+        gap: 18px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101a14;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .navbar nav.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 80px;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .about-content,
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 450px) {
+    .section {
+        padding: 70px 5%;
+    }
+
+    .about-info {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+    }
+
+    .code-content {
+        font-size: 10px;
+        padding: 20px 12px;
+    }
+
+    .timeline-item {
+        padding-left: 32px;
+    }
+
+    .timeline-card {
+        padding: 18px;
+    }
+
+    .timeline-card h3 {
+        font-size: 16px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="#home" class="logo">Vishal<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact" class="nav-btn">Contact Me</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero section" id="home">
+            <div class="hero-content">
+                <p class="intro">// Hello, World! 👋</p>
+
+                <h1>I'm <span>Vishal</span></h1>
+
+                <h2>I'm a <span id="typing"></span></h2>
+
+                <p class="hero-description">
+                    MCA Student passionate about backend development,
+                    modern web technologies and building real-world
+                    scalable applications.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn primary-btn">Explore Projects</a>
+                    <a href="#contact" class="btn secondary-btn">Hire Me</a>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://github.com/vishalll-sir"
+                       target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+                    <a href="https://linkedin.com/in/vishalll-sir"
+                       target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="code-card">
+                    <div class="code-header">
+                        <span></span><span></span><span></span>
+                        <small>developer.js</small>
+                    </div>
+
+                    <div class="code-content">
+                        <p><span class="purple">const</span> developer = {</p>
+                        <p>&nbsp;&nbsp;name: <span class="green">'Vishal'</span>,</p>
+                        <p>&nbsp;&nbsp;role: <span class="green">'Full Stack Developer'</span>,</p>
+                        <p>&nbsp;&nbsp;education: <span class="green">'MCA'</span>,</p>
+                        <p>&nbsp;&nbsp;skills: [</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">'React'</span>,</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">'Python'</span>,</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">'FastAPI'</span>,</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">'MySQL'</span></p>
+                        <p>&nbsp;&nbsp;],</p>
+                        <p>&nbsp;&nbsp;passion: <span class="green">'Building scalable apps'</span></p>
+                        <p>};</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="section-heading">
+                <p>GET TO KNOW ME</p>
+                <h2>About <span>Me</span></h2>
+            </div>
+
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="terminal-heading">
+                        <span></span><span></span><span></span>
+                        <p>about-vishal.txt</p>
+                    </div>
+
+                    <h3>Full Stack Developer</h3>
+
+                    <p>
+                        Hello! I'm Vishal, an MCA student from Hapur,
+                        Uttar Pradesh, India. I am passionate about
+                        backend development and building real-world,
+                        scalable projects.
+                    </p>
+
+                    <p>
+                        I enjoy working with modern web technologies,
+                        developing useful applications and continuously
+                        improving my programming skills.
+                    </p>
+
+                    <p>
+                        My technical interests include React, Python,
+                        FastAPI, MySQL and full stack web development.
+                    </p>
+
+                    <a href="cv.pdf" download class="btn primary-btn">
+                        Download Resume ↓
+                    </a>
+                </div>
+
+                <div class="about-info">
+                    <div class="info-box">
+                        <span>01</span>
+                        <h3>Education</h3>
+                        <p>MCA Student</p>
+                    </div>
+
+                    <div class="info-box">
+                        <span>02</span>
+                        <h3>Location</h3>
+                        <p>Hapur, UP, India</p>
+                    </div>
+
+                    <div class="info-box">
+                        <span>03</span>
+                        <h3>Specialization</h3>
+                        <p>Full Stack Development</p>
+                    </div>
+
+                    <div class="info-box">
+                        <span>04</span>
+                        <h3>Focus</h3>
+                        <p>Backend & Scalable Apps</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="section" id="education">
+            <div class="section-heading">
+                <p>MY ACADEMIC JOURNEY</p>
+                <h2>My <span>Education</span></h2>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year">2026 - 2028</span>
+                        <h3>Master of Computer Applications (MCA)</h3>
+                        <h4>Dr. A.P.J. Abdul Kalam Technical University (AKTU)</h4>
+                        <p class="status">Currently Pursuing</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year">2022 - 2025</span>
+                        <h3>Bachelor of Computer Applications (BCA)</h3>
+                        <h4>Chaudhary Charan Singh University (CCSU)</h4>
+                        <p>Graduation</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year">2021</span>
+                        <h3>12th Standard</h3>
+                        <h4>Uttar Pradesh Board</h4>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="year">2019</span>
+                        <h3>10th Standard</h3>
+                        <h4>Uttar Pradesh Board</h4>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section" id="skills">
+            <div class="section-heading">
+                <p>WHAT I WORK WITH</p>
+                <h2>Technical <span>Skills</span></h2>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>HTML</h3>
+                    <p>Web Structure</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>CSS</h3>
+                    <p>Web Styling</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <p>Dynamic Websites</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚛️</div>
+                    <h3>React.js</h3>
+                    <p>Frontend Development</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Python</h3>
+                    <p>Backend Programming</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🚀</div>
+                    <h3>FastAPI</h3>
+                    <p>API Development</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>MySQL</h3>
+                    <p>Database Management</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <h3>Computer Basics</h3>
+                    <p>Computer Fundamentals</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section" id="projects">
+            <div class="section-heading">
+                <p>MY RECENT WORK</p>
+                <h2>Featured <span>Projects</span></h2>
+            </div>
+
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div class="project-number">PROJECT_01</div>
+                    <div class="project-icon">🎓</div>
+
+                    <h3>Student Management System</h3>
+
+                    <p>
+                        A student management application concept
+                        designed to organize and manage student
+                        information and academic records.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Student Management</span>
+                        <span>Web Application</span>
+                    </div>
+
+                    <p class="project-note">Project details and source code can be added here.</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">PROJECT_02</div>
+                    <div class="project-icon">🏥</div>
+
+                    <h3>Hospital Management System</h3>
+
+                    <p>
+                        A hospital management application concept
+                        focused on organizing hospital-related
+                        information and management workflows.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Hospital Management</span>
+                        <span>Web Application</span>
+                    </div>
+
+                    <p class="project-note">Project details and source code can be added here.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="section-heading">
+                <p>LET'S CONNECT</p>
+                <h2>Contact <span>Me</span></h2>
+            </div>
+
+            <div class="contact-content">
+
+                <div class="contact-info">
+                    <h3>Let's Build Something Together!</h3>
+
+                    <p>
+                        Have a project idea or an opportunity?
+                        Feel free to contact me. I'd love to connect.
+                    </p>
+
+                    <div class="contact-detail">
+                        <span>📧</span>
+                        <div>
+                            <small>Email</small>
+                            <a href="mailto:vishal@gmail.com">vishal@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span>📱</span>
+                        <div>
+                            <small>Phone</small>
+                            <a href="tel:9823001100">9823001100</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span>📍</span>
+                        <div>
+                            <small>Location</small>
+                            <p>Hapur, Uttar Pradesh, India</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span>💼</span>
+                        <div>
+                            <small>LinkedIn</small>
+                            <a href="https://linkedin.com/in/vishalll-sir"
+                               target="_blank" rel="noopener noreferrer">Visit Profile ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <input type="email" id="email" placeholder="Your Email" required>
+                    <input type="text" id="subject" placeholder="Subject" required>
+                    <textarea id="message" rows="5"
+                              placeholder="Your Message..." required></textarea>
+
+                    <button type="submit" class="btn primary-btn">
+                        Send Message ↗
+                    </button>
+
+                    <p class="form-note" id="formNote" aria-live="polite"></p>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <a href="#home" class="logo">Vishal<span>.</span></a>
+
+        <p>Designed & Built by Vishal | © <span id="year"></span></p>
+
+        <a href="#home" class="back-top">Back to Top ↑</a>
+    </footer>
+
+    <script>
+    
+// ===== MOBILE NAVIGATION =====
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+
+    menuToggle.textContent =
+        navMenu.classList.contains("active") ? "✕" : "☰";
+});
+
+// Close menu after clicking a link
+
+document.querySelectorAll("#navMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        menuToggle.textContent = "☰";
+    });
+});
+
+
+// ===== TYPING ANIMATION =====
+
+const typingElement = document.getElementById("typing");
+
+const roles = [
+    "Full Stack Developer",
+    "Python Developer",
+    "Backend Developer",
+    "React Developer"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+
+    const currentRole = roles[roleIndex];
+
+    if (!deleting) {
+        typingElement.textContent =
+            currentRole.substring(0, charIndex + 1);
+
+        charIndex++;
+
+        if (charIndex === currentRole.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1300);
+            return;
+        }
+
+    } else {
+        typingElement.textContent =
+            currentRole.substring(0, charIndex - 1);
+
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 45 : 100);
+}
+
+typeEffect();
+
+
+// ===== SCROLL REVEAL ANIMATION =====
+
+const revealElements = document.querySelectorAll(
+    ".section-heading, .about-card, .info-box, " +
+    ".timeline-item, .skill-card, .project-card, " +
+    ".contact-info, .contact-form"
+);
+
+revealElements.forEach(element => {
+    element.classList.add("reveal");
+});
+
+const observer = new IntersectionObserver((entries, observer) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+
+
+// ===== CONTACT FORM =====
+
+const contactForm = document.getElementById("contactForm");
+const formNote = document.getElementById("formNote");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const recipient = "vishal@gmail.com";
+
+    const mailSubject = encodeURIComponent(subject);
+
+    const mailBody = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    const mailtoLink =
+        `mailto:${recipient}?subject=${mailSubject}&body=${mailBody}`;
+
+    formNote.textContent = "Opening your email application...";
+
+    window.location.href = mailtoLink;
+});
+
+
+// ===== CURRENT YEAR =====
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+    </script>
+</body>
+</html>
